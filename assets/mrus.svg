@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="56" viewBox="0 0 340 56">
+<title>Hi, I'm Mrus.</title>
+<g fill="#d79342" font-family="Consolas, monospace" font-size="32" font-weight="bold"><text x="4" y="39">H<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.04;0.96;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="24" y="39">i<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.08;0.945;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="44" y="39">,<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.12;0.93;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="64" y="39"> <animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.16;0.915;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="84" y="39">I<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.2;0.9;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="104" y="39">'<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.24;0.885;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="124" y="39">m<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.28;0.87;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="144" y="39"> <animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.32;0.855;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="164" y="39">M<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.36;0.84;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="184" y="39">r<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.4;0.825;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="204" y="39">u<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.44;0.81;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="224" y="39">s<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.48;0.795;1" dur="3.6s" repeatCount="indefinite"/></text>
+<text x="244" y="39">.<animate attributeName="opacity" calcMode="discrete" values="0;1;0;0" keyTimes="0;0.52;0.78;1" dur="3.6s" repeatCount="indefinite"/></text>
+<rect x="264" y="11" width="3" height="34"><animate attributeName="x" calcMode="discrete" values="4;24;44;64;84;104;124;144;164;184;204;224;244;264;244;224;204;184;164;144;124;104;84;64;44;24;4;4" keyTimes="0;0.04;0.08;0.12;0.16;0.2;0.24;0.28;0.32;0.36;0.4;0.44;0.48;0.52;0.78;0.795;0.81;0.825;0.84;0.855;0.87;0.885;0.9;0.915;0.93;0.945;0.96;1" dur="3.6s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0;1" dur=".72s" repeatCount="indefinite"/></rect></g></svg>
