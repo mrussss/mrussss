@@ -1,4 +1,4 @@
-name: Contribution snake
+name: Profile graphics
 on:
   schedule:
     - cron: '23 19 * * *'
@@ -19,10 +19,45 @@ jobs:
         with:
           github_user_name: ${{ github.repository_owner }}
           outputs: |
-            dist/snake.svg?color_snake=#f97316&color_dots=#eaf0f6,#a5f3fc,#22d3ee,#0891b2,#164e63
-            dist/snake-dark.svg?color_snake=#ffb65c&color_dots=#192639,#155e75,#0891b2,#22d3ee,#99f6e4
+            dist/snake.svg
+            dist/snake-dark.svg?palette=github-dark
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Draw public repository stats
+        shell: python
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          import os, json, urllib.request, collections, html
+          def get(url):
+              req = urllib.request.Request(url, headers={'Authorization':'Bearer '+os.environ['GH_TOKEN']})
+              return json.load(urllib.request.urlopen(req,timeout=20))
+          repos = [r for r in get('https://api.github.com/users/mrussss/repos?type=owner&per_page=100') if not r['fork'] and not r['private']]
+          langs = collections.Counter()
+          for r in repos:
+              langs.update(get(r['languages_url']))
+          items = langs.most_common(8)
+          colors=['#38bdf8','#a78bfa','#2dd4bf','#fbbf24','#fb7185','#818cf8','#34d399','#f472b6']
+          svg = ['<svg xmlns="http://www.w3.org/2000/svg" width="880" height="205" viewBox="0 0 880 205"><style>text{font:15px Arial,sans-serif;fill:#64748b} .head{font:bold 20px Arial,sans-serif;fill:#367ace} .num{font-weight:bold;fill:#0d9488}@media(prefers-color-scheme:dark){text{fill:#b6cadf}.head{fill:#79adff}.num{fill:#42d5c1}}</style>']
+          def label(x,y,t,c=''):
+              svg.append(f'<text x="{x}" y="{y}" class="{c}">{html.escape(str(t))}</text>')
+          label(22,30,'Public repositories','head')
+          label(402,30,'Languages by code size','head')
+          for i,(k,v) in enumerate([('Original repositories',len(repos)),('Stars earned',sum(r['stargazers_count'] for r in repos)),('Forks received',sum(r['forks_count'] for r in repos)),('Languages',len(langs))]):
+              label(22,69+36*i,k)
+              label(293,69+36*i,v,'num')
+          svg.append('<path d="M355 15v170" stroke="#8595ac" opacity=".3"/>')
+          x=402
+          for i,(name,size) in enumerate(items):
+              f=size/sum(langs.values())
+              w=450*f
+              a,b=410+i%2*230,92+i//2*31
+              svg.append(f'<rect x="{x}" y="49" width="{w}" height="10" fill="{colors[i]}"/><circle cx="{a}" cy="{b-5}" r="6" fill="{colors[i]}"/>')
+              label(a+15,b,name)
+              label(a+142,b,f'{f:.1%}','num')
+              x+=w
+          if x<852: svg.append(f'<rect x="{x}" y="49" width="{852-x}" height="10" fill="#64748b"/>')
+          open('dist/stats.svg','w').write(''.join(svg)+'</svg>')
       - uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
